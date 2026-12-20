@@ -1,0 +1,22 @@
+{
+  "name": "bouquet-piege",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jeu de bluff et de défis (fleurs et piège), multijoueur en temps réel",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}
