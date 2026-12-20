@@ -160,7 +160,7 @@
       </form>
       ${s?.code && s.code !== PATH_CODE ? `<button class="resume" data-act="resume">Reprendre la partie <b>${esc(s.code)}</b></button>` : ''}
       ${rulesBlock()}
-      <p class="foot">Projet personnel, gratuit et non commercial, sans lien avec un éditeur de jeux.</p>
+      <p class="foot">Projet personnel, gratuit et non commercial, sans lien avec un éditeur de jeux. <a href="#" data-cookies>Cookies</a></p>
     </section>`;
   }
 
