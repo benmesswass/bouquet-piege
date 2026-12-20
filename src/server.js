@@ -9,6 +9,8 @@ const { createRoomService } = require('./rooms/roomService');
 const { registerSocketApi } = require('./transport/socketApi');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
+// Site vitrine statique (règles, FAQ) : toujours éveillé, c'est lui qu'on présente aux moteurs de recherche.
+const SITE_URL = 'https://bouquetpiege.onrender.com';
 
 function createApp({ logger = createLogger({ level: process.env.LOG_LEVEL || 'info' }), timing, rng } = {}) {
   const metrics = createMetrics();
@@ -32,7 +34,14 @@ function createApp({ logger = createLogger({ level: process.env.LOG_LEVEL || 'in
   });
   // max-age=0 + ETag : le navigateur revalide à chaque chargement, donc jamais d'ancienne version après un déploiement.
   app.use(express.static(PUBLIC_DIR, { index: 'index.html', maxAge: 0 }));
-  app.get('/r/:code', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'index.html')));
+  // Moteurs de recherche : la page d'accueil du jeu oui, les salles de partie (temporaires) non.
+  app.get('/robots.txt', (req, res) => {
+    res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /r/\nDisallow: /api/\nDisallow: /healthz\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+  });
+  app.get('/r/:code', (req, res) => {
+    res.set('X-Robots-Tag', 'noindex');
+    res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  });
   app.use((req, res) => res.status(404).json({ ok: false, error: { code: 'NOT_FOUND', message: 'Page introuvable.' } }));
   // eslint-disable-next-line no-unused-vars
   app.use((err, req, res, next) => {

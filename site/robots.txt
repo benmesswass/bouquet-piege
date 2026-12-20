@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bouquetpiege.onrender.com/sitemap.xml

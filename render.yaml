@@ -11,3 +11,9 @@ services:
         value: "22"
       - key: LOG_LEVEL
         value: info
+  # Site vitrine statique (règles, FAQ) : gratuit et jamais endormi, pour les moteurs de recherche.
+  - type: web
+    name: bouquetpiege
+    runtime: static
+    buildCommand: echo "site statique, rien à construire"
+    staticPublishPath: ./site
