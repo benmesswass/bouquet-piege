@@ -142,3 +142,11 @@ input[type=text]:focus { border-color: var(--gold); outline: none; }
 .foot { margin-top: 22px; font-size: 13px; color: var(--muted); text-align: center; line-height: 1.8; }
 .foot a { color: var(--muted); }
 .stepper .muted { margin-left: 4px; }
+
+/* Boucle virale : WhatsApp, QR d'invitation, autres jeux (écran de résultat). */
+.btn.wa { background: #25d366; color: #0b2e1f; text-decoration: none; }
+.invite .qr { background: #fff; border-radius: 14px; padding: 10px; line-height: 0; }
+.invite .qr svg { width: 176px; height: 176px; display: block; }
+.cross-sell { display: grid; gap: 8px; margin-top: 18px; text-align: left; }
+.cross-sell h3 { margin: 10px 0 2px; }
+.cross-sell a { text-decoration: none; }

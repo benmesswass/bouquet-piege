@@ -30,6 +30,15 @@
     document.head.appendChild(s);
   }
 
+  // Événements produit (partie créée, invitation partagée…) : envoyés seulement
+  // si le visiteur a accepté et que GA est chargé ; sinon, aucun envoi (no-op).
+  window.trackEvent = (name, params = {}) => {
+    try {
+      if (store.get() !== 'yes' || typeof window.gtag !== 'function') return;
+      window.gtag('event', name, params || {});
+    } catch { /* la mesure ne doit jamais casser le jeu */ }
+  };
+
   function banner() {
     if (document.getElementById('consent')) return;
     const box = document.createElement('div');

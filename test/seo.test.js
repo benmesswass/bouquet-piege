@@ -1,12 +1,14 @@
 'use strict';
 
-// Référencement : l'accueil est explorable, les salles de partie (temporaires) ne doivent jamais être indexées.
+// Référencement : c'est la vitrine (site/) qui doit être indexée, pas l'app.
+// L'accueil de l'app porte donc noindex (lisible car robots.txt laisse explorer),
+// et les salles de partie (temporaires) aussi, via l'en-tête X-Robots-Tag.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createApp } = require('../src/server');
 const { createLogger } = require('../src/observability');
 
-test('robots.txt autorise l\'accueil et exclut les salles ; une salle porte noindex', async (t) => {
+test('robots.txt laisse explorer, salles exclues ; accueil et salle en noindex', async (t) => {
   const { server, close } = createApp({ logger: createLogger({ level: 'error' }) });
   await new Promise((r) => server.listen(0, r));
   t.after(close);
@@ -18,6 +20,6 @@ test('robots.txt autorise l\'accueil et exclut les salles ; une salle porte noin
   assert.equal(room.status, 200);
   assert.equal(room.headers.get('x-robots-tag'), 'noindex');
   const home = await fetch(`${base}/`);
-  assert.equal(home.headers.get('x-robots-tag'), null);
-  assert.doesNotMatch(await home.text(), /noindex/);
+  assert.equal(home.status, 200);
+  assert.match(await home.text(), /<meta name="robots" content="noindex">/);
 });
