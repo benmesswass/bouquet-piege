@@ -150,3 +150,8 @@ input[type=text]:focus { border-color: var(--gold); outline: none; }
 .cross-sell { display: grid; gap: 8px; margin-top: 18px; text-align: left; }
 .cross-sell h3 { margin: 10px 0 2px; }
 .cross-sell a { text-decoration: none; }
+
+/* Retour au hub, discret, toujours présent sous l'app (accueil, salon, fin de partie). */
+.hub-footer { max-width: 560px; margin: 0 auto; padding: 0 16px 28px; text-align: center; }
+.hub-footer a { color: inherit; opacity: .65; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.hub-footer a:hover, .hub-footer a:focus-visible { opacity: 1; }
